@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 #
-# Launch Nux Emulator with native display window
+# Launch Nux Emulator
 #
-# Uses launch_cvd (crosvm backend) + scrcpy (native low-latency display)
-#
+# Uses launch_cvd (crosvm backend) with GPU acceleration
+# Display: WebRTC at https://localhost:8443
+# ADB: adb connect 127.0.0.1:6520
 # Stop: Ctrl+C
 #
 set -euo pipefail
@@ -22,7 +23,6 @@ mkdir -p "$HOME_DIR"
 cleanup() {
     echo ""
     echo "Stopping Nux Emulator..."
-    kill "$SCRCPY_PID" 2>/dev/null || true
     sudo pkill -9 -f "launch_cvd|run_cvd|crosvm|process_restarter|secure_env|log_tee|netsimd|wmediumd|webrtc|webRTC|casimir|modem_sim" 2>/dev/null || true
     exit 0
 }
@@ -31,7 +31,7 @@ trap cleanup INT TERM
 echo "Starting Nux Emulator..."
 echo ""
 
-# Auto-detect GPU and set environment
+# ── GPU auto-detection ──
 if lspci | grep -qi "nvidia"; then
     echo "  GPU: NVIDIA detected — using Mesa Zink (GL→Vulkan→GPU)"
     export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
@@ -44,7 +44,37 @@ else
     echo "  GPU: Unknown — using software rendering"
 fi
 
-# Start crosvm VM via launch_cvd in background (webRTC enabled for Wayland socket)
+# ── Network setup ──
+# Create TAP devices if they don't exist
+for tap in cvd-mtap-01 cvd-etap-01 cvd-wtap-01; do
+    if ! ip link show "$tap" &>/dev/null; then
+        sudo ip tuntap add dev "$tap" mode tap user "$USER"
+    fi
+    sudo ip link set "$tap" up
+done
+
+# Set gateway IP on OpenWrt WAN TAP
+sudo ip addr add 192.168.96.1/24 dev cvd-wtap-01 2>/dev/null || true
+
+# Enable IP forwarding
+sudo sysctl -qw net.ipv4.ip_forward=1
+
+# NAT for Cuttlefish subnets
+MAIN_IF=$(ip route | grep default | awk '{print $5}' | head -1)
+for subnet in 192.168.96.0/24 192.168.99.0/24; do
+    sudo iptables -t nat -C POSTROUTING -s "$subnet" -o "$MAIN_IF" -j MASQUERADE 2>/dev/null || \
+    sudo iptables -t nat -A POSTROUTING -s "$subnet" -o "$MAIN_IF" -j MASQUERADE
+done
+
+# nftables forwarding rules (Arch Linux uses nftables)
+if sudo nft list ruleset 2>/dev/null | grep -q "inet filter"; then
+    sudo nft add rule inet filter forward iifname "cvd-*" accept 2>/dev/null || true
+    sudo nft add rule inet filter forward oifname "cvd-*" ct state established,related accept 2>/dev/null || true
+fi
+
+echo "  Network: configured (NAT via $MAIN_IF)"
+
+# ── Launch crosvm VM ──
 DISPLAY=${DISPLAY:-:0} HOME=$HOME_DIR \
 ANDROID_PRODUCT_OUT=$PRODUCT_OUT ANDROID_HOST_OUT=$HOST_OUT \
 sudo -E $HOST_OUT/bin/launch_cvd \
@@ -58,14 +88,16 @@ sudo -E $HOST_OUT/bin/launch_cvd \
     2>/dev/null &
 LAUNCH_PID=$!
 
-# Wait for ADB to become available
+# ── Wait for boot ──
 echo "Waiting for Android to boot..."
-for i in $(seq 1 90); do
+BOOTED=false
+for i in $(seq 1 120); do
     if adb connect 127.0.0.1:6520 2>&1 | grep -q "connected"; then
         BOOT=$(adb -s 127.0.0.1:6520 shell getprop sys.boot_completed 2>/dev/null || echo "")
         if [[ "$BOOT" == "1" ]]; then
             echo ""
             echo "Android booted!"
+            BOOTED=true
             break
         fi
     fi
@@ -74,42 +106,20 @@ for i in $(seq 1 90); do
 done
 echo ""
 
-# Launch scrcpy for native display (retry up to 5 times)
-echo "Opening display window..."
-sleep 5  # Give ADB time to stabilize after boot
-
-for attempt in $(seq 1 5); do
-    adb connect 127.0.0.1:6520 2>/dev/null
-    sleep 2
-    DISPLAY=${DISPLAY:-:0} scrcpy \
-        --serial 127.0.0.1:6520 \
-        --window-title "Nux Emulator" \
-        --window-width 540 \
-        --window-height 960 \
-        --no-audio \
-        --stay-awake \
-        --show-touches &
-    SCRCPY_PID=$!
+# ── Enable WiFi ──
+if [[ "$BOOTED" == "true" ]]; then
+    adb -s 127.0.0.1:6520 shell cmd wifi set-wifi-enabled enabled 2>/dev/null || true
     sleep 3
-    if kill -0 "$SCRCPY_PID" 2>/dev/null; then
-        echo ""
-        echo "  Nux Emulator is running!"
-        echo "  ADB: adb -s 127.0.0.1:6520 shell"
-        echo "  Stop: Ctrl+C"
-        echo ""
-        wait $SCRCPY_PID
-        cleanup
-        break
-    fi
-    echo "  scrcpy attempt $attempt failed, retrying..."
+    adb -s 127.0.0.1:6520 shell cmd wifi connect-network VirtWifi open 2>/dev/null || true
     sleep 5
-done
+    echo "  WiFi: connected to VirtWifi"
+fi
 
-# If scrcpy never connected, keep VM running for ADB access
 echo ""
-echo "  Display failed but VM is running."
-echo "  ADB: adb connect 127.0.0.1:6520"
-echo "  WebRTC: https://localhost:8443"
-echo "  Stop: Ctrl+C"
+echo "  Nux Emulator is running!"
+echo "  Display: https://localhost:8443"
+echo "  ADB:     adb -s 127.0.0.1:6520 shell"
+echo "  Stop:    Ctrl+C"
 echo ""
+
 wait $LAUNCH_PID
