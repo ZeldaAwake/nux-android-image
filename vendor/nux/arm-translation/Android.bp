@@ -1,9 +1,9 @@
 // Auto-generated Android.bp for libndk_translation prebuilts
-// AOSP 16 requires ELF files to use cc_prebuilt_binary / cc_prebuilt_library_shared
-// All modules install to vendor partition for Cuttlefish compatibility
+// All modules install to vendor with original filenames via stem property
 
 cc_prebuilt_binary {
-    name: "ndk_translation_program_runner_binfmt_misc",
+    name: "nux_ndk_translation_program_runner_binfmt_misc",
+    stem: "ndk_translation_program_runner_binfmt_misc",
     srcs: ["prebuilts/bin/ndk_translation_program_runner_binfmt_misc"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -12,7 +12,8 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "ndk_translation_program_runner_binfmt_misc_arm64",
+    name: "nux_ndk_translation_program_runner_binfmt_misc_arm64",
+    stem: "ndk_translation_program_runner_binfmt_misc_arm64",
     srcs: ["prebuilts/bin/ndk_translation_program_runner_binfmt_misc_arm64"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -22,6 +23,7 @@ cc_prebuilt_binary {
 
 cc_prebuilt_binary {
     name: "nux_ndk_arm_linker",
+    stem: "linker",
     srcs: ["prebuilts/bin/arm/linker"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -32,6 +34,7 @@ cc_prebuilt_binary {
 
 cc_prebuilt_binary {
     name: "nux_ndk_arm_app_process",
+    stem: "app_process",
     srcs: ["prebuilts/bin/arm/app_process"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -42,6 +45,7 @@ cc_prebuilt_binary {
 
 cc_prebuilt_binary {
     name: "nux_ndk_arm64_linker64",
+    stem: "linker64",
     srcs: ["prebuilts/bin/arm64/linker64"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -52,6 +56,7 @@ cc_prebuilt_binary {
 
 cc_prebuilt_binary {
     name: "nux_ndk_arm64_app_process64",
+    stem: "app_process64",
     srcs: ["prebuilts/bin/arm64/app_process64"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -62,6 +67,7 @@ cc_prebuilt_binary {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation",
+    stem: "libndk_translation",
     srcs: ["prebuilts/lib64/libndk_translation.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -71,6 +77,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_exec_region",
+    stem: "libndk_translation_exec_region",
     srcs: ["prebuilts/lib64/libndk_translation_exec_region.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -80,6 +87,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libEGL",
+    stem: "libndk_translation_proxy_libEGL",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libEGL.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -89,6 +97,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libGLESv1_CM",
+    stem: "libndk_translation_proxy_libGLESv1_CM",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libGLESv1_CM.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -98,6 +107,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libGLESv2",
+    stem: "libndk_translation_proxy_libGLESv2",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libGLESv2.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -107,6 +117,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libGLESv3",
+    stem: "libndk_translation_proxy_libGLESv3",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libGLESv3.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -116,6 +127,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libOpenMAXAL",
+    stem: "libndk_translation_proxy_libOpenMAXAL",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libOpenMAXAL.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -125,6 +137,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libOpenSLES",
+    stem: "libndk_translation_proxy_libOpenSLES",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libOpenSLES.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -134,6 +147,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libaaudio",
+    stem: "libndk_translation_proxy_libaaudio",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libaaudio.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -143,6 +157,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libamidi",
+    stem: "libndk_translation_proxy_libamidi",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libamidi.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -152,6 +167,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libandroid",
+    stem: "libndk_translation_proxy_libandroid",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libandroid.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -161,6 +177,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libandroid_runtime",
+    stem: "libndk_translation_proxy_libandroid_runtime",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libandroid_runtime.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -170,6 +187,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libbinder_ndk",
+    stem: "libndk_translation_proxy_libbinder_ndk",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libbinder_ndk.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -179,6 +197,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libc",
+    stem: "libndk_translation_proxy_libc",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libc.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -188,6 +207,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libcamera2ndk",
+    stem: "libndk_translation_proxy_libcamera2ndk",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libcamera2ndk.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -197,6 +217,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libjnigraphics",
+    stem: "libndk_translation_proxy_libjnigraphics",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libjnigraphics.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -206,6 +227,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libmediandk",
+    stem: "libndk_translation_proxy_libmediandk",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libmediandk.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -215,6 +237,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libnativehelper",
+    stem: "libndk_translation_proxy_libnativehelper",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libnativehelper.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -224,6 +247,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libnativewindow",
+    stem: "libndk_translation_proxy_libnativewindow",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libnativewindow.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -233,6 +257,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libneuralnetworks",
+    stem: "libndk_translation_proxy_libneuralnetworks",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libneuralnetworks.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -242,6 +267,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libvulkan",
+    stem: "libndk_translation_proxy_libvulkan",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libvulkan.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -251,6 +277,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_libndk_translation_proxy_libwebviewchromium_plat_support",
+    stem: "libndk_translation_proxy_libwebviewchromium_plat_support",
     srcs: ["prebuilts/lib64/libndk_translation_proxy_libwebviewchromium_plat_support.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -260,6 +287,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_android.hardware.renderscript@1.0",
+    stem: "android.hardware.renderscript@1.0",
     srcs: ["prebuilts/lib64/arm64/android.hardware.renderscript@1.0.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -270,6 +298,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_ld-android",
+    stem: "ld-android",
     srcs: ["prebuilts/lib64/arm64/ld-android.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -280,6 +309,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libEGL",
+    stem: "libEGL",
     srcs: ["prebuilts/lib64/arm64/libEGL.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -290,6 +320,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libGLESv1_CM",
+    stem: "libGLESv1_CM",
     srcs: ["prebuilts/lib64/arm64/libGLESv1_CM.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -300,6 +331,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libGLESv2",
+    stem: "libGLESv2",
     srcs: ["prebuilts/lib64/arm64/libGLESv2.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -310,6 +342,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libGLESv3",
+    stem: "libGLESv3",
     srcs: ["prebuilts/lib64/arm64/libGLESv3.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -320,6 +353,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libOpenMAXAL",
+    stem: "libOpenMAXAL",
     srcs: ["prebuilts/lib64/arm64/libOpenMAXAL.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -330,6 +364,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libOpenSLES",
+    stem: "libOpenSLES",
     srcs: ["prebuilts/lib64/arm64/libOpenSLES.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -340,6 +375,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libRS",
+    stem: "libRS",
     srcs: ["prebuilts/lib64/arm64/libRS.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -350,6 +386,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libRSCpuRef",
+    stem: "libRSCpuRef",
     srcs: ["prebuilts/lib64/arm64/libRSCpuRef.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -360,6 +397,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libRSDriver",
+    stem: "libRSDriver",
     srcs: ["prebuilts/lib64/arm64/libRSDriver.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -370,6 +408,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libRSSupport",
+    stem: "libRSSupport",
     srcs: ["prebuilts/lib64/arm64/libRSSupport.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -380,6 +419,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libRS_internal",
+    stem: "libRS_internal",
     srcs: ["prebuilts/lib64/arm64/libRS_internal.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -390,6 +430,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libaaudio",
+    stem: "libaaudio",
     srcs: ["prebuilts/lib64/arm64/libaaudio.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -400,6 +441,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libamidi",
+    stem: "libamidi",
     srcs: ["prebuilts/lib64/arm64/libamidi.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -410,6 +452,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libandroid",
+    stem: "libandroid",
     srcs: ["prebuilts/lib64/arm64/libandroid.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -420,6 +463,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libandroid_runtime",
+    stem: "libandroid_runtime",
     srcs: ["prebuilts/lib64/arm64/libandroid_runtime.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -430,6 +474,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libandroidicu",
+    stem: "libandroidicu",
     srcs: ["prebuilts/lib64/arm64/libandroidicu.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -440,6 +485,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libbacktrace",
+    stem: "libbacktrace",
     srcs: ["prebuilts/lib64/arm64/libbacktrace.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -450,6 +496,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libbase",
+    stem: "libbase",
     srcs: ["prebuilts/lib64/arm64/libbase.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -460,6 +507,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libbcinfo",
+    stem: "libbcinfo",
     srcs: ["prebuilts/lib64/arm64/libbcinfo.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -470,6 +518,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libbinder_ndk",
+    stem: "libbinder_ndk",
     srcs: ["prebuilts/lib64/arm64/libbinder_ndk.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -480,6 +529,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libblas",
+    stem: "libblas",
     srcs: ["prebuilts/lib64/arm64/libblas.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -490,6 +540,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libc++",
+    stem: "libc++",
     srcs: ["prebuilts/lib64/arm64/libc++.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -500,6 +551,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libc",
+    stem: "libc",
     srcs: ["prebuilts/lib64/arm64/libc.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -510,6 +562,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libcamera2ndk",
+    stem: "libcamera2ndk",
     srcs: ["prebuilts/lib64/arm64/libcamera2ndk.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -520,6 +573,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libcgrouprc",
+    stem: "libcgrouprc",
     srcs: ["prebuilts/lib64/arm64/libcgrouprc.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -530,6 +584,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libcompiler_rt",
+    stem: "libcompiler_rt",
     srcs: ["prebuilts/lib64/arm64/libcompiler_rt.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -540,6 +595,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libcrypto",
+    stem: "libcrypto",
     srcs: ["prebuilts/lib64/arm64/libcrypto.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -550,6 +606,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libcutils",
+    stem: "libcutils",
     srcs: ["prebuilts/lib64/arm64/libcutils.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -560,6 +617,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libdl",
+    stem: "libdl",
     srcs: ["prebuilts/lib64/arm64/libdl.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -570,6 +628,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libdl_android",
+    stem: "libdl_android",
     srcs: ["prebuilts/lib64/arm64/libdl_android.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -580,6 +639,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libft2",
+    stem: "libft2",
     srcs: ["prebuilts/lib64/arm64/libft2.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -590,6 +650,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libhidlbase",
+    stem: "libhidlbase",
     srcs: ["prebuilts/lib64/arm64/libhidlbase.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -600,6 +661,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libicu",
+    stem: "libicu",
     srcs: ["prebuilts/lib64/arm64/libicu.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -610,6 +672,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libicui18n",
+    stem: "libicui18n",
     srcs: ["prebuilts/lib64/arm64/libicui18n.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -620,6 +683,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libicuuc",
+    stem: "libicuuc",
     srcs: ["prebuilts/lib64/arm64/libicuuc.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -630,6 +694,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libjnigraphics",
+    stem: "libjnigraphics",
     srcs: ["prebuilts/lib64/arm64/libjnigraphics.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -640,6 +705,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_liblog",
+    stem: "liblog",
     srcs: ["prebuilts/lib64/arm64/liblog.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -650,6 +716,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_liblzma",
+    stem: "liblzma",
     srcs: ["prebuilts/lib64/arm64/liblzma.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -660,6 +727,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libm",
+    stem: "libm",
     srcs: ["prebuilts/lib64/arm64/libm.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -670,6 +738,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libmediandk",
+    stem: "libmediandk",
     srcs: ["prebuilts/lib64/arm64/libmediandk.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -680,6 +749,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libnative_bridge_vdso",
+    stem: "libnative_bridge_vdso",
     srcs: ["prebuilts/lib64/arm64/libnative_bridge_vdso.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -690,6 +760,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libnativehelper",
+    stem: "libnativehelper",
     srcs: ["prebuilts/lib64/arm64/libnativehelper.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -700,6 +771,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libnativewindow",
+    stem: "libnativewindow",
     srcs: ["prebuilts/lib64/arm64/libnativewindow.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -710,6 +782,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libneuralnetworks",
+    stem: "libneuralnetworks",
     srcs: ["prebuilts/lib64/arm64/libneuralnetworks.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -720,6 +793,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libpng",
+    stem: "libpng",
     srcs: ["prebuilts/lib64/arm64/libpng.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -730,6 +804,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libprocessgroup",
+    stem: "libprocessgroup",
     srcs: ["prebuilts/lib64/arm64/libprocessgroup.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -740,6 +815,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libsqlite",
+    stem: "libsqlite",
     srcs: ["prebuilts/lib64/arm64/libsqlite.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -750,6 +826,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libssl",
+    stem: "libssl",
     srcs: ["prebuilts/lib64/arm64/libssl.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -760,6 +837,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libstdc++",
+    stem: "libstdc++",
     srcs: ["prebuilts/lib64/arm64/libstdc++.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -770,6 +848,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libsync",
+    stem: "libsync",
     srcs: ["prebuilts/lib64/arm64/libsync.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -780,6 +859,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libunwindstack",
+    stem: "libunwindstack",
     srcs: ["prebuilts/lib64/arm64/libunwindstack.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -790,6 +870,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libutils",
+    stem: "libutils",
     srcs: ["prebuilts/lib64/arm64/libutils.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -800,6 +881,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libutilscallstack",
+    stem: "libutilscallstack",
     srcs: ["prebuilts/lib64/arm64/libutilscallstack.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -810,6 +892,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libvndksupport",
+    stem: "libvndksupport",
     srcs: ["prebuilts/lib64/arm64/libvndksupport.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -820,6 +903,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libvulkan",
+    stem: "libvulkan",
     srcs: ["prebuilts/lib64/arm64/libvulkan.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -830,6 +914,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libwebviewchromium_plat_support",
+    stem: "libwebviewchromium_plat_support",
     srcs: ["prebuilts/lib64/arm64/libwebviewchromium_plat_support.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -840,6 +925,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm64_libz",
+    stem: "libz",
     srcs: ["prebuilts/lib64/arm64/libz.so"],
     compile_multilib: "64",
     check_elf_files: false,
@@ -850,6 +936,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_android.hardware.renderscript@1.0",
+    stem: "android.hardware.renderscript@1.0",
     srcs: ["prebuilts/lib/arm/android.hardware.renderscript@1.0.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -860,6 +947,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_ld-android",
+    stem: "ld-android",
     srcs: ["prebuilts/lib/arm/ld-android.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -870,6 +958,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libEGL",
+    stem: "libEGL",
     srcs: ["prebuilts/lib/arm/libEGL.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -880,6 +969,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libGLESv1_CM",
+    stem: "libGLESv1_CM",
     srcs: ["prebuilts/lib/arm/libGLESv1_CM.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -890,6 +980,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libGLESv2",
+    stem: "libGLESv2",
     srcs: ["prebuilts/lib/arm/libGLESv2.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -900,6 +991,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libGLESv3",
+    stem: "libGLESv3",
     srcs: ["prebuilts/lib/arm/libGLESv3.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -910,6 +1002,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libOpenMAXAL",
+    stem: "libOpenMAXAL",
     srcs: ["prebuilts/lib/arm/libOpenMAXAL.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -920,6 +1013,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libOpenSLES",
+    stem: "libOpenSLES",
     srcs: ["prebuilts/lib/arm/libOpenSLES.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -930,6 +1024,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libRS",
+    stem: "libRS",
     srcs: ["prebuilts/lib/arm/libRS.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -940,6 +1035,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libRSCpuRef",
+    stem: "libRSCpuRef",
     srcs: ["prebuilts/lib/arm/libRSCpuRef.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -950,6 +1046,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libRSDriver",
+    stem: "libRSDriver",
     srcs: ["prebuilts/lib/arm/libRSDriver.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -960,6 +1057,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libRSSupport",
+    stem: "libRSSupport",
     srcs: ["prebuilts/lib/arm/libRSSupport.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -970,6 +1068,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libRS_internal",
+    stem: "libRS_internal",
     srcs: ["prebuilts/lib/arm/libRS_internal.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -980,6 +1079,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libaaudio",
+    stem: "libaaudio",
     srcs: ["prebuilts/lib/arm/libaaudio.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -990,6 +1090,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libamidi",
+    stem: "libamidi",
     srcs: ["prebuilts/lib/arm/libamidi.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1000,6 +1101,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libandroid",
+    stem: "libandroid",
     srcs: ["prebuilts/lib/arm/libandroid.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1010,6 +1112,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libandroid_runtime",
+    stem: "libandroid_runtime",
     srcs: ["prebuilts/lib/arm/libandroid_runtime.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1020,6 +1123,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libandroidicu",
+    stem: "libandroidicu",
     srcs: ["prebuilts/lib/arm/libandroidicu.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1030,6 +1134,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libbacktrace",
+    stem: "libbacktrace",
     srcs: ["prebuilts/lib/arm/libbacktrace.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1040,6 +1145,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libbase",
+    stem: "libbase",
     srcs: ["prebuilts/lib/arm/libbase.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1050,6 +1156,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libbcinfo",
+    stem: "libbcinfo",
     srcs: ["prebuilts/lib/arm/libbcinfo.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1060,6 +1167,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libbinder_ndk",
+    stem: "libbinder_ndk",
     srcs: ["prebuilts/lib/arm/libbinder_ndk.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1070,6 +1178,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libblas",
+    stem: "libblas",
     srcs: ["prebuilts/lib/arm/libblas.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1080,6 +1189,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libc++",
+    stem: "libc++",
     srcs: ["prebuilts/lib/arm/libc++.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1090,6 +1200,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libc",
+    stem: "libc",
     srcs: ["prebuilts/lib/arm/libc.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1100,6 +1211,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libcamera2ndk",
+    stem: "libcamera2ndk",
     srcs: ["prebuilts/lib/arm/libcamera2ndk.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1110,6 +1222,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libcgrouprc",
+    stem: "libcgrouprc",
     srcs: ["prebuilts/lib/arm/libcgrouprc.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1120,6 +1233,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libcompiler_rt",
+    stem: "libcompiler_rt",
     srcs: ["prebuilts/lib/arm/libcompiler_rt.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1130,6 +1244,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libcrypto",
+    stem: "libcrypto",
     srcs: ["prebuilts/lib/arm/libcrypto.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1140,6 +1255,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libcutils",
+    stem: "libcutils",
     srcs: ["prebuilts/lib/arm/libcutils.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1150,6 +1266,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libdl",
+    stem: "libdl",
     srcs: ["prebuilts/lib/arm/libdl.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1160,6 +1277,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libdl_android",
+    stem: "libdl_android",
     srcs: ["prebuilts/lib/arm/libdl_android.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1170,6 +1288,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libft2",
+    stem: "libft2",
     srcs: ["prebuilts/lib/arm/libft2.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1180,6 +1299,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libhidlbase",
+    stem: "libhidlbase",
     srcs: ["prebuilts/lib/arm/libhidlbase.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1190,6 +1310,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libicu",
+    stem: "libicu",
     srcs: ["prebuilts/lib/arm/libicu.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1200,6 +1321,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libicui18n",
+    stem: "libicui18n",
     srcs: ["prebuilts/lib/arm/libicui18n.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1210,6 +1332,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libicuuc",
+    stem: "libicuuc",
     srcs: ["prebuilts/lib/arm/libicuuc.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1220,6 +1343,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libjnigraphics",
+    stem: "libjnigraphics",
     srcs: ["prebuilts/lib/arm/libjnigraphics.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1230,6 +1354,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_liblog",
+    stem: "liblog",
     srcs: ["prebuilts/lib/arm/liblog.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1240,6 +1365,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_liblzma",
+    stem: "liblzma",
     srcs: ["prebuilts/lib/arm/liblzma.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1250,6 +1376,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libm",
+    stem: "libm",
     srcs: ["prebuilts/lib/arm/libm.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1260,6 +1387,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libmediandk",
+    stem: "libmediandk",
     srcs: ["prebuilts/lib/arm/libmediandk.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1270,6 +1398,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libnative_bridge_vdso",
+    stem: "libnative_bridge_vdso",
     srcs: ["prebuilts/lib/arm/libnative_bridge_vdso.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1280,6 +1409,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libnativehelper",
+    stem: "libnativehelper",
     srcs: ["prebuilts/lib/arm/libnativehelper.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1290,6 +1420,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libnativewindow",
+    stem: "libnativewindow",
     srcs: ["prebuilts/lib/arm/libnativewindow.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1300,6 +1431,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libneuralnetworks",
+    stem: "libneuralnetworks",
     srcs: ["prebuilts/lib/arm/libneuralnetworks.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1310,6 +1442,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libpng",
+    stem: "libpng",
     srcs: ["prebuilts/lib/arm/libpng.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1320,6 +1453,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libprocessgroup",
+    stem: "libprocessgroup",
     srcs: ["prebuilts/lib/arm/libprocessgroup.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1330,6 +1464,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libsqlite",
+    stem: "libsqlite",
     srcs: ["prebuilts/lib/arm/libsqlite.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1340,6 +1475,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libssl",
+    stem: "libssl",
     srcs: ["prebuilts/lib/arm/libssl.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1350,6 +1486,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libstdc++",
+    stem: "libstdc++",
     srcs: ["prebuilts/lib/arm/libstdc++.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1360,6 +1497,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libsync",
+    stem: "libsync",
     srcs: ["prebuilts/lib/arm/libsync.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1370,6 +1508,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libunwindstack",
+    stem: "libunwindstack",
     srcs: ["prebuilts/lib/arm/libunwindstack.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1380,6 +1519,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libutils",
+    stem: "libutils",
     srcs: ["prebuilts/lib/arm/libutils.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1390,6 +1530,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libutilscallstack",
+    stem: "libutilscallstack",
     srcs: ["prebuilts/lib/arm/libutilscallstack.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1400,6 +1541,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libvndksupport",
+    stem: "libvndksupport",
     srcs: ["prebuilts/lib/arm/libvndksupport.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1410,6 +1552,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libvulkan",
+    stem: "libvulkan",
     srcs: ["prebuilts/lib/arm/libvulkan.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1420,6 +1563,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libwebviewchromium_plat_support",
+    stem: "libwebviewchromium_plat_support",
     srcs: ["prebuilts/lib/arm/libwebviewchromium_plat_support.so"],
     compile_multilib: "32",
     check_elf_files: false,
@@ -1430,6 +1574,7 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
     name: "nux_arm_libz",
+    stem: "libz",
     srcs: ["prebuilts/lib/arm/libz.so"],
     compile_multilib: "32",
     check_elf_files: false,

@@ -1,15 +1,13 @@
 #
-# microg.mk — Include MicroG prebuilt APKs as privileged system apps
+# microg.mk — Include MicroG prebuilt APKs as privileged vendor apps
 #
 # MicroG components:
 #   - GmsCore: Core Google Play Services replacement
-#   - GsfProxy: Google Services Framework proxy
 #   - FakeStore: Placeholder Play Store
+#   - GsfProxy: Removed (targets SDK 23, too old for Android 16)
 #
-
-MICROG_PATH := vendor/nux/microg
 
 PRODUCT_PACKAGES += \
     GmsCore \
-    GsfProxy \
-    FakeStore
+    FakeStore \
+    nux-microg-privapp-permissions

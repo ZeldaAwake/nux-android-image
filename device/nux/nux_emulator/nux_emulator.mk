@@ -8,6 +8,9 @@
 # Inherit everything from Cuttlefish x86_64 phone
 $(call inherit-product, device/google/cuttlefish/vsoc_x86_64/phone/aosp_cf.mk)
 
+# Disable AVB verification (vendor image changes break hash checks)
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 2
+
 # ── Nux Identity ──
 
 PRODUCT_NAME := nux_emulator

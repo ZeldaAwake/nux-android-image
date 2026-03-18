@@ -32,10 +32,10 @@ echo "Starting Nux Emulator..."
 echo ""
 
 # Auto-detect GPU and set environment
-GPU_ENV=""
 if lspci | grep -qi "nvidia"; then
     echo "  GPU: NVIDIA detected — using Mesa Zink (GL→Vulkan→GPU)"
-    GPU_ENV="__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json MESA_LOADER_DRIVER_OVERRIDE=zink"
+    export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
+    export MESA_LOADER_DRIVER_OVERRIDE=zink
 elif lspci | grep -qi "amd.*radeon\|advanced micro"; then
     echo "  GPU: AMD detected — using native Mesa"
 elif lspci | grep -qi "intel.*graphics\|intel.*iris"; then
@@ -46,7 +46,6 @@ fi
 
 # Start crosvm VM via launch_cvd in background (webRTC enabled for Wayland socket)
 DISPLAY=${DISPLAY:-:0} HOME=$HOME_DIR \
-$GPU_ENV \
 ANDROID_PRODUCT_OUT=$PRODUCT_OUT ANDROID_HOST_OUT=$HOST_OUT \
 sudo -E $HOST_OUT/bin/launch_cvd \
     --daemon=false \
@@ -75,23 +74,42 @@ for i in $(seq 1 90); do
 done
 echo ""
 
-# Launch scrcpy for native display
+# Launch scrcpy for native display (retry up to 5 times)
 echo "Opening display window..."
-DISPLAY=${DISPLAY:-:0} scrcpy \
-    --serial 127.0.0.1:6520 \
-    --window-title "Nux Emulator" \
-    --window-width 540 \
-    --window-height 960 \
-    --no-audio \
-    --stay-awake \
-    --show-touches &
-SCRCPY_PID=$!
+sleep 5  # Give ADB time to stabilize after boot
 
+for attempt in $(seq 1 5); do
+    adb connect 127.0.0.1:6520 2>/dev/null
+    sleep 2
+    DISPLAY=${DISPLAY:-:0} scrcpy \
+        --serial 127.0.0.1:6520 \
+        --window-title "Nux Emulator" \
+        --window-width 540 \
+        --window-height 960 \
+        --no-audio \
+        --stay-awake \
+        --show-touches &
+    SCRCPY_PID=$!
+    sleep 3
+    if kill -0 "$SCRCPY_PID" 2>/dev/null; then
+        echo ""
+        echo "  Nux Emulator is running!"
+        echo "  ADB: adb -s 127.0.0.1:6520 shell"
+        echo "  Stop: Ctrl+C"
+        echo ""
+        wait $SCRCPY_PID
+        cleanup
+        break
+    fi
+    echo "  scrcpy attempt $attempt failed, retrying..."
+    sleep 5
+done
+
+# If scrcpy never connected, keep VM running for ADB access
 echo ""
-echo "  Nux Emulator is running!"
-echo "  ADB: adb -s 127.0.0.1:6520 shell"
+echo "  Display failed but VM is running."
+echo "  ADB: adb connect 127.0.0.1:6520"
+echo "  WebRTC: https://localhost:8443"
 echo "  Stop: Ctrl+C"
 echo ""
-
-wait $SCRCPY_PID
-cleanup
+wait $LAUNCH_PID
