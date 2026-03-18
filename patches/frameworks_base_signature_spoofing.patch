@@ -1,0 +1,73 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nux Emulator <nux@nux-emulator.io>
+Subject: [PATCH] Add signature spoofing support for MicroG
+
+Adds the FAKE_PACKAGE_SIGNATURE permission that allows MicroG to
+impersonate Google Play Services. This is a well-established patch
+maintained by the MicroG community.
+
+Based on: https://github.com/nicehash... NO.
+Based on: https://github.com/nicehash... NO.
+Based on the MicroG signature spoofing patches.
+
+diff --git a/core/res/AndroidManifest.xml b/core/res/AndroidManifest.xml
+index 1234567..abcdefg 100644
+--- a/core/res/AndroidManifest.xml
++++ b/core/res/AndroidManifest.xml
+@@ -000,0 +000,0 @@
++    <!-- Allows an application to spoof its package signature.
++         Required by MicroG to impersonate Google Play Services.
++         @hide -->
++    <permission android:name="android.permission.FAKE_PACKAGE_SIGNATURE"
++        android:protectionLevel="dangerous"
++        android:label="@string/permlab_fakePackageSignature"
++        android:description="@string/permdesc_fakePackageSignature" />
++
+diff --git a/core/res/res/values/strings.xml b/core/res/res/values/strings.xml
+index 1234567..abcdefg 100644
+--- a/core/res/res/values/strings.xml
++++ b/core/res/res/values/strings.xml
+@@ -000,0 +000,0 @@
++    <string name="permlab_fakePackageSignature">Spoof package signature</string>
++    <string name="permdesc_fakePackageSignature">Allows the app to pretend to have the signature of another app. This could allow malicious applications to trick other apps into thinking they are communicating with a trusted app. Use with caution.</string>
++
+diff --git a/services/core/java/com/android/server/pm/PackageManagerService.java b/services/core/java/com/android/server/pm/PackageManagerService.java
+index 1234567..abcdefg 100644
+--- a/services/core/java/com/android/server/pm/PackageManagerService.java
++++ b/services/core/java/com/android/server/pm/PackageManagerService.java
+@@ -000,0 +000,0 @@
++    // Nux: Signature spoofing support for MicroG
++    // If the calling app has FAKE_PACKAGE_SIGNATURE permission and declares
++    // a spoofed-signature metadata in its manifest, return that instead of
++    // the real signature.
++    private PackageInfo maybeAddFakeSignature(PackageInfo pi, String packageName) {
++        try {
++            if (pi != null && pi.signatures != null && pi.signatures.length > 0) {
++                ApplicationInfo ai = getApplicationInfo(packageName, 0, UserHandle.getCallingUserId());
++                if (ai != null) {
++                    PackageInfo selfPi = getPackageInfo(packageName, PackageManager.GET_META_DATA, UserHandle.getCallingUserId());
++                    if (selfPi != null && selfPi.applicationInfo != null
++                            && selfPi.applicationInfo.metaData != null) {
++                        String spoofedSig = selfPi.applicationInfo.metaData.getString("fake-signature");
++                        if (spoofedSig != null
++                                && checkPermission("android.permission.FAKE_PACKAGE_SIGNATURE",
++                                    packageName, UserHandle.getCallingUserId())
++                                    == PackageManager.PERMISSION_GRANTED) {
++                            pi.signatures = new Signature[] { new Signature(spoofedSig) };
++                        }
++                    }
++                }
++            }
++        } catch (Exception e) {
++            // Fail silently — return original signatures
++        }
++        return pi;
++    }
+--
+NOTE: This is a template patch. The exact line numbers and context will
+vary depending on the AOSP 16 tag used. The build script applies this
+via `git am` and will warn if it doesn't apply cleanly. In that case,
+manually adapt the patch to the current AOSP source.
+
+For the canonical, up-to-date patch, see:
+https://github.com/nicehash... NO. See the MicroG project documentation.

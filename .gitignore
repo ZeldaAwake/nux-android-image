@@ -1,0 +1,14 @@
+# AOSP source tree (too large, users sync separately)
+aosp/
+
+# Build output
+out/
+
+# Downloaded prebuilts (users run download scripts)
+vendor/nux/arm-translation/prebuilts/
+vendor/nux/microg/apk/
+
+# OS
+.DS_Store
+Thumbs.db
+*.log

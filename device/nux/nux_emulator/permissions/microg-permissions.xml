@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default permissions for MicroG components.
+     Pre-grants required permissions so MicroG works on first boot
+     without user prompts. -->
+<exceptions>
+    <!-- GmsCore (MicroG) -->
+    <exception package="com.google.android.gms">
+        <permission name="android.permission.FAKE_PACKAGE_SIGNATURE" fixed="false" />
+        <permission name="android.permission.ACCESS_COARSE_LOCATION" fixed="false" />
+        <permission name="android.permission.ACCESS_FINE_LOCATION" fixed="false" />
+        <permission name="android.permission.ACCESS_BACKGROUND_LOCATION" fixed="false" />
+        <permission name="android.permission.INTERNET" fixed="false" />
+        <permission name="android.permission.ACCESS_NETWORK_STATE" fixed="false" />
+        <permission name="android.permission.GET_ACCOUNTS" fixed="false" />
+        <permission name="android.permission.WRITE_EXTERNAL_STORAGE" fixed="false" />
+        <permission name="android.permission.READ_EXTERNAL_STORAGE" fixed="false" />
+        <permission name="android.permission.READ_PHONE_STATE" fixed="false" />
+        <permission name="android.permission.RECEIVE_BOOT_COMPLETED" fixed="false" />
+        <permission name="android.permission.RECEIVE_SMS" fixed="false" />
+    </exception>
+
+    <!-- GsfProxy -->
+    <exception package="com.google.android.gsf">
+        <permission name="android.permission.INTERNET" fixed="false" />
+        <permission name="android.permission.ACCESS_NETWORK_STATE" fixed="false" />
+    </exception>
+
+    <!-- FakeStore (placeholder Play Store) -->
+    <exception package="com.android.vending">
+        <permission name="android.permission.FAKE_PACKAGE_SIGNATURE" fixed="false" />
+        <permission name="android.permission.INTERNET" fixed="false" />
+        <permission name="android.permission.ACCESS_NETWORK_STATE" fixed="false" />
+    </exception>
+</exceptions>

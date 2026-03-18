@@ -1,0 +1,3 @@
+# Nux Emulator SELinux policy — minimal for v1
+# Using permissive mode (androidboot.selinux=permissive)
+# Proper policy will be added in a future release.

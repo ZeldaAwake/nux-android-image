@@ -1,0 +1,148 @@
+name: Build Android Image
+
+on:
+  push:
+    tags:
+      - 'image-v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Image version (YYYY.MM.patch)'
+        required: true
+        type: string
+      with_arm_translation:
+        description: 'Include ARM translation'
+        required: false
+        type: boolean
+        default: true
+
+jobs:
+  build-image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          sudo apt-get clean
+          df -h
+
+      - name: Install AOSP prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            git-core gnupg flex bison build-essential zip curl \
+            zlib1g-dev libc6-dev-i386 x11proto-core-dev libx11-dev \
+            lib32z1-dev libgl1-mesa-dev libxml2-utils xsltproc unzip \
+            fontconfig python3 openjdk-21-jdk rsync
+
+      - name: Install repo tool
+        run: |
+          mkdir -p ~/.local/bin
+          curl -s https://storage.googleapis.com/git-repo-downloads/repo > ~/.local/bin/repo
+          chmod a+x ~/.local/bin/repo
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Checkout nux-android-image
+        uses: actions/checkout@v4
+
+      - name: Determine version
+        id: version
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            echo "version=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+            echo "arm=${{ inputs.with_arm_translation }}" >> "$GITHUB_OUTPUT"
+          else
+            # Extract from tag: image-v2026.03.1 → 2026.03.1
+            TAG="${GITHUB_REF#refs/tags/image-v}"
+            echo "version=$TAG" >> "$GITHUB_OUTPUT"
+            echo "arm=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup ccache
+        uses: hendrikmuhs/ccache-action@v1
+        with:
+          max-size: 10G
+          key: aosp-build
+
+      - name: Build Android image
+        run: |
+          ARGS="--version ${{ steps.version.outputs.version }} --jobs $(nproc)"
+          if [[ "${{ steps.version.outputs.arm }}" == "true" ]]; then
+            ARGS="$ARGS --with-arm-translation"
+          fi
+          ./scripts/build.sh $ARGS
+        env:
+          USE_CCACHE: 1
+          CCACHE_DIR: ~/.ccache
+
+      - name: Upload boot.img
+        uses: actions/upload-artifact@v4
+        with:
+          name: nux-boot-${{ steps.version.outputs.version }}
+          path: out/images/nux-boot-*.img
+
+      - name: Upload system.img
+        uses: actions/upload-artifact@v4
+        with:
+          name: nux-system-${{ steps.version.outputs.version }}
+          path: out/images/nux-system-*.img
+
+      - name: Upload vendor.img
+        uses: actions/upload-artifact@v4
+        with:
+          name: nux-vendor-${{ steps.version.outputs.version }}
+          path: out/images/nux-vendor-*.img
+
+      - name: Upload userdata.img
+        uses: actions/upload-artifact@v4
+        with:
+          name: nux-userdata-${{ steps.version.outputs.version }}
+          path: out/images/nux-userdata-*.img
+
+      - name: Upload checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: nux-checksums-${{ steps.version.outputs.version }}
+          path: out/images/SHA256SUMS
+
+  release:
+    needs: build-image
+    if: startsWith(github.ref, 'refs/tags/image-v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts/
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Android Image ${{ github.ref_name }}"
+          body: |
+            ## Nux Android Image ${{ github.ref_name }}
+
+            AOSP 16 (x86_64) system image for Nux Emulator.
+
+            ### Artifacts
+            - `nux-boot-*.img` — Kernel + ramdisk
+            - `nux-system-*.img` — Android system partition
+            - `nux-vendor-*.img` — Vendor partition (gfxstream HALs)
+            - `nux-userdata-*.img` — Empty user data partition
+            - `SHA256SUMS` — Checksums for verification
+
+            ### Verify
+            ```bash
+            sha256sum -c SHA256SUMS
+            ```
+          files: |
+            artifacts/**/*.img
+            artifacts/**/SHA256SUMS
+          draft: false
+          prerelease: false

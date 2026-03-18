@@ -1,0 +1,38 @@
+# Nux Emulator init script
+# Runs at boot to configure the virtual device.
+
+on early-init
+    # Mount debugfs for development
+    mount debugfs debugfs /sys/kernel/debug mode=0755
+
+on init
+    # Set hostname
+    hostname nux-emulator
+
+on boot
+    # Enable ethernet (virtio-net)
+    setprop net.eth0.dns1 8.8.8.8
+    setprop net.eth0.dns2 8.8.4.4
+
+    # Start DHCP on eth0
+    start dhcpclient_eth0
+
+    # Set display density (overridable by Nux config)
+    setprop ro.sf.lcd_density 320
+
+on property:sys.boot_completed=1
+    # Enable developer options
+    exec -- /system/bin/cmd settings put global development_settings_enabled 1
+
+    # Set screen timeout to 30 minutes
+    exec -- /system/bin/cmd settings put system screen_off_timeout 1800000
+
+    # Stay awake while charging (USB + AC + wireless)
+    exec -- /system/bin/cmd settings put global stay_on_while_plugged_in 3
+
+service dhcpclient_eth0 /system/bin/dhcpcd -b eth0
+    class main
+    user root
+    group root inet
+    disabled
+    oneshot

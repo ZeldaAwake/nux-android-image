@@ -1,0 +1,91 @@
+# Nux Emulator kernel defconfig fragment
+#
+# Applied on top of android-common gki_defconfig via merge_config.sh.
+# Enables virtio drivers and KVM guest support for crosvm execution.
+
+# ── Virtio Core ──
+CONFIG_VIRTIO=y
+CONFIG_VIRTIO_PCI=y
+CONFIG_VIRTIO_PCI_MODERN=y
+CONFIG_VIRTIO_MMIO=y
+CONFIG_VIRTIO_RING=y
+
+# ── Virtio Block (disk images) ──
+CONFIG_VIRTIO_BLK=y
+
+# ── Virtio GPU (gfxstream rendering) ──
+CONFIG_DRM=y
+CONFIG_DRM_VIRTIO_GPU=y
+
+# ── Virtio Input (keyboard, mouse, touch) ──
+CONFIG_VIRTIO_INPUT=y
+
+# ── Virtio Network ──
+CONFIG_VIRTIO_NET=y
+
+# ── Virtio Sound ──
+CONFIG_SND_VIRTIO=y
+
+# ── Virtio Console (serial/debug) ──
+CONFIG_VIRTIO_CONSOLE=y
+
+# ── Virtio Balloon (dynamic memory) ──
+CONFIG_VIRTIO_BALLOON=y
+
+# ── Virtio RNG ──
+CONFIG_HW_RANDOM_VIRTIO=y
+
+# ── Virtio Filesystem (shared folders, future) ──
+CONFIG_VIRTIO_FS=y
+
+# ── KVM Guest Support ──
+CONFIG_KVM_GUEST=y
+CONFIG_PARAVIRT=y
+CONFIG_PARAVIRT_CLOCK=y
+CONFIG_HYPERVISOR_GUEST=y
+
+# ── PCI (crosvm uses PCI for virtio devices) ──
+CONFIG_PCI=y
+CONFIG_PCI_HOST_GENERIC=y
+
+# ── Filesystem support ──
+CONFIG_EXT4_FS=y
+CONFIG_EXT4_FS_POSIX_ACL=y
+CONFIG_EXT4_FS_SECURITY=y
+
+# ── Required for Android ──
+CONFIG_ANDROID=y
+CONFIG_ANDROID_BINDER_IPC=y
+CONFIG_ANDROID_BINDERFS=y
+CONFIG_ASHMEM=y
+CONFIG_STAGING=y
+
+# ── Networking ──
+CONFIG_NET=y
+CONFIG_INET=y
+CONFIG_IPV6=y
+CONFIG_NETDEVICES=y
+
+# ── Input ──
+CONFIG_INPUT=y
+CONFIG_INPUT_EVDEV=y
+CONFIG_INPUT_KEYBOARD=y
+CONFIG_INPUT_MOUSE=y
+CONFIG_INPUT_TOUCHSCREEN=y
+
+# ── Serial console (for debugging) ──
+CONFIG_SERIAL_8250=y
+CONFIG_SERIAL_8250_CONSOLE=y
+
+# ── tmpfs (required by Android) ──
+CONFIG_TMPFS=y
+CONFIG_TMPFS_POSIX_ACL=y
+
+# ── Disable hardware we don't have ──
+# CONFIG_WLAN is not set
+# CONFIG_BLUETOOTH is not set
+# CONFIG_NFC is not set
+# CONFIG_RFKILL is not set
+# CONFIG_USB_SUPPORT is not set
+# CONFIG_SOUND is not set
+# CONFIG_SND is not set

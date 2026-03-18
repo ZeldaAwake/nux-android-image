@@ -1,0 +1,3 @@
+# virtio device labels
+/dev/vd[a-z]          u:object_r:block_device:s0
+/dev/virtio-ports(/.*)?  u:object_r:serial_device:s0

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Nux Emulator manifest overlay for AOSP 16.
+  Place in .repo/local_manifests/ to add Nux-specific repos.
+-->
+<manifest>
+  <!-- Kernel: android-common with GKI for x86_64 -->
+  <project path="kernel/common"
+           name="kernel/common"
+           remote="aosp"
+           revision="android16-6.12" />
+</manifest>
