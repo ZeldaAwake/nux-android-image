@@ -1,0 +1,6 @@
+# Nux Emulator property contexts
+# Allow init to set ndk_translation properties from vendor/build.prop
+# Use exported_default_prop so init.rc property triggers work
+
+ro.ndk_translation.version     u:object_r:exported_default_prop:s0
+ro.enable.native.bridge.exec   u:object_r:exported_default_prop:s0
