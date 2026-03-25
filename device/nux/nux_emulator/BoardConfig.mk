@@ -82,7 +82,7 @@ BOARD_FLASH_BLOCK_SIZE := 4096
 
 # ── SELinux ──
 
-BOARD_SEPOLICY_DIRS += device/nux/nux_emulator/sepolicy
+BOARD_VENDOR_SEPOLICY_DIRS += device/nux/nux_emulator/sepolicy
 
 # ── GPU ──
 
@@ -107,6 +107,4 @@ BOARD_VNDK_VERSION := current
 
 # ── ARM Translation (board-level ABI config) ──
 
-ifeq ($(WITH_ARM_TRANSLATION),true)
 -include vendor/nux/arm-translation/board/native_bridge_arm_on_x86.mk
-endif
