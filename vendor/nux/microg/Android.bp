@@ -22,6 +22,28 @@ android_app_import {
     vendor: true,
 }
 
+android_app_import {
+    name: "AuroraStore",
+    apk: "apk/AuroraStore.apk",
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    vendor: true,
+}
+
+android_app_import {
+    name: "FDroid",
+    apk: "apk/FDroid.apk",
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    vendor: true,
+}
+
 prebuilt_etc {
     name: "nux-microg-privapp-permissions",
     src: "nux-microg-privapp-permissions.xml",
