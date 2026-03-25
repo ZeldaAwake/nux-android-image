@@ -1,0 +1,3 @@
+# Allow init to mount and write to binfmt_misc for ARM translation
+allow init binfmt_miscfs:file { write create open };
+allow init binfmt_miscfs:dir { search write add_name };
