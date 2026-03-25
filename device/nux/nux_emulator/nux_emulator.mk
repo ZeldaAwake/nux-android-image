@@ -49,8 +49,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 $(call inherit-product-if-exists, vendor/nux/arm-translation/arm-translation.mk)
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.dalvik.vm.native.bridge=libndk_translation.so \
     ro.enable.native.bridge.exec=1
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.dalvik.vm.native.bridge=libndk_translation.so
 
 # ── MicroG ──
 

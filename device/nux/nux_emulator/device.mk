@@ -113,8 +113,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 $(call inherit-product-if-exists, vendor/nux/arm-translation/arm-translation.mk)
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.dalvik.vm.native.bridge=libndk_translation.so \
     ro.enable.native.bridge.exec=1
+# Override the default native.bridge=0 from runtime_libart.mk
+# Must be in system properties so it's set before zygote reads it
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.dalvik.vm.native.bridge=libndk_translation.so
 
 # ── MicroG ──
 
