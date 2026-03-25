@@ -175,6 +175,7 @@ PRODUCT_COPY_FILES += \
 
 # ── System properties ──
 # Note: 64-bit only — no 32-bit ABIs to avoid needing zygote_secondary
+# ndk_translation.version must be in system (not vendor) to avoid SELinux denial
 
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.product.cpu.abilist=x86_64,arm64-v8a \
@@ -182,5 +183,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.product.cpu.abilist64=x86_64,arm64-v8a \
     ro.dalvik.vm.isa.arm64=x86_64 \
     ro.vendor.enable.native.bridge.exec=1 \
-    ro.vendor.enable.native.bridge.exec64=1 \
+    ro.vendor.enable.native.bridge.exec64=1
+
+PRODUCT_SYSTEM_PROPERTIES += \
     ro.ndk_translation.version=0.2.3
