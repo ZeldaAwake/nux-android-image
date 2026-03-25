@@ -45,17 +45,12 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.nux.image.version=$(NUX_IMAGE_VERSION)
 
-# ── ARM Translation (conditional) ──
+# ── ARM Translation ──
 
-ifeq ($(WITH_ARM_TRANSLATION),true)
 $(call inherit-product-if-exists, vendor/nux/arm-translation/arm-translation.mk)
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.dalvik.vm.native.bridge=libndk_translation.so \
     ro.enable.native.bridge.exec=1
-else
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.dalvik.vm.native.bridge=0
-endif
 
 # ── MicroG ──
 
