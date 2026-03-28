@@ -163,15 +163,15 @@ PRODUCT_PACKAGES += \
 # ── Non-ELF config files ──
 
 PRODUCT_COPY_FILES += \
-    $(NDK_TRANSLATION_PATH)/prebuilts/etc/init/ndk_translation.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/ndk_translation.rc \
-    $(NDK_TRANSLATION_PATH)/prebuilts/etc/ld.config.arm.txt:$(TARGET_COPY_OUT_VENDOR)/etc/ld.config.arm.txt \
-    $(NDK_TRANSLATION_PATH)/prebuilts/etc/ld.config.arm64.txt:$(TARGET_COPY_OUT_VENDOR)/etc/ld.config.arm64.txt \
-    $(NDK_TRANSLATION_PATH)/prebuilts/etc/cpuinfo.arm.txt:$(TARGET_COPY_OUT_VENDOR)/etc/cpuinfo.arm.txt \
-    $(NDK_TRANSLATION_PATH)/prebuilts/etc/cpuinfo.arm64.txt:$(TARGET_COPY_OUT_VENDOR)/etc/cpuinfo.arm64.txt \
-    $(NDK_TRANSLATION_PATH)/prebuilts/etc/binfmt_misc/arm_exe:$(TARGET_COPY_OUT_VENDOR)/etc/binfmt_misc/arm_exe \
-    $(NDK_TRANSLATION_PATH)/prebuilts/etc/binfmt_misc/arm_dyn:$(TARGET_COPY_OUT_VENDOR)/etc/binfmt_misc/arm_dyn \
-    $(NDK_TRANSLATION_PATH)/prebuilts/etc/binfmt_misc/arm64_exe:$(TARGET_COPY_OUT_VENDOR)/etc/binfmt_misc/arm64_exe \
-    $(NDK_TRANSLATION_PATH)/prebuilts/etc/binfmt_misc/arm64_dyn:$(TARGET_COPY_OUT_VENDOR)/etc/binfmt_misc/arm64_dyn
+    $(NDK_TRANSLATION_PATH)/prebuilts/etc/init/ndk_translation.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/ndk_translation.rc \
+    $(NDK_TRANSLATION_PATH)/prebuilts/etc/ld.config.arm.txt:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/ld.config.arm.txt \
+    $(NDK_TRANSLATION_PATH)/prebuilts/etc/ld.config.arm64.txt:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/ld.config.arm64.txt \
+    $(NDK_TRANSLATION_PATH)/prebuilts/etc/cpuinfo.arm.txt:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/cpuinfo.arm.txt \
+    $(NDK_TRANSLATION_PATH)/prebuilts/etc/cpuinfo.arm64.txt:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/cpuinfo.arm64.txt \
+    $(NDK_TRANSLATION_PATH)/prebuilts/etc/binfmt_misc/arm_exe:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/binfmt_misc/arm_exe \
+    $(NDK_TRANSLATION_PATH)/prebuilts/etc/binfmt_misc/arm_dyn:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/binfmt_misc/arm_dyn \
+    $(NDK_TRANSLATION_PATH)/prebuilts/etc/binfmt_misc/arm64_exe:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/binfmt_misc/arm64_exe \
+    $(NDK_TRANSLATION_PATH)/prebuilts/etc/binfmt_misc/arm64_dyn:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/binfmt_misc/arm64_dyn
 
 # ── System properties ──
 # Note: 64-bit only — no 32-bit ABIs to avoid needing zygote_secondary
