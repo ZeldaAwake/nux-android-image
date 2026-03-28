@@ -1,0 +1,218 @@
+// Auto-generated Android.bp for libndk_translation prebuilts
+// All modules install to vendor with original filenames via stem property
+
+cc_prebuilt_binary {
+    name: "nux_ndk_translation_program_runner_binfmt_misc",
+    stem: "ndk_translation_program_runner_binfmt_misc",
+    srcs: ["prebuilts/bin/ndk_translation_program_runner_binfmt_misc"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_binary {
+    name: "nux_ndk_translation_program_runner_binfmt_misc_arm64",
+    stem: "ndk_translation_program_runner_binfmt_misc_arm64",
+    srcs: ["prebuilts/bin/ndk_translation_program_runner_binfmt_misc_arm64"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation",
+    stem: "libndk_translation",
+    srcs: ["prebuilts/lib64/libndk_translation.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_exec_region",
+    stem: "libndk_translation_exec_region",
+    srcs: ["prebuilts/lib64/libndk_translation_exec_region.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libEGL",
+    stem: "libndk_translation_proxy_libEGL",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libEGL.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libGLESv1_CM",
+    stem: "libndk_translation_proxy_libGLESv1_CM",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libGLESv1_CM.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libGLESv2",
+    stem: "libndk_translation_proxy_libGLESv2",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libGLESv2.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libGLESv3",
+    stem: "libndk_translation_proxy_libGLESv3",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libGLESv3.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libOpenMAXAL",
+    stem: "libndk_translation_proxy_libOpenMAXAL",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libOpenMAXAL.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libOpenSLES",
+    stem: "libndk_translation_proxy_libOpenSLES",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libOpenSLES.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libaaudio",
+    stem: "libndk_translation_proxy_libaaudio",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libaaudio.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libamidi",
+    stem: "libndk_translation_proxy_libamidi",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libamidi.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libandroid",
+    stem: "libndk_translation_proxy_libandroid",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libandroid.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libandroid_runtime",
+    stem: "libndk_translation_proxy_libandroid_runtime",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libandroid_runtime.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libbinder_ndk",
+    stem: "libndk_translation_proxy_libbinder_ndk",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libbinder_ndk.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libc",
+    stem: "libndk_translation_proxy_libc",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libc.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libcamera2ndk",
+    stem: "libndk_translation_proxy_libcamera2ndk",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libcamera2ndk.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libjnigraphics",
+    stem: "libndk_translation_proxy_libjnigraphics",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libjnigraphics.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libmediandk",
+    stem: "libndk_translation_proxy_libmediandk",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libmediandk.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libnativehelper",
+    stem: "libndk_translation_proxy_libnativehelper",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libnativehelper.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libnativewindow",
+    stem: "libndk_translation_proxy_libnativewindow",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libnativewindow.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libneuralnetworks",
+    stem: "libndk_translation_proxy_libneuralnetworks",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libneuralnetworks.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libvulkan",
+    stem: "libndk_translation_proxy_libvulkan",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libvulkan.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "nux_libndk_translation_proxy_libwebviewchromium_plat_support",
+    stem: "libndk_translation_proxy_libwebviewchromium_plat_support",
+    srcs: ["prebuilts/lib64/libndk_translation_proxy_libwebviewchromium_plat_support.so"],
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}

@@ -1,0 +1,53 @@
+// MicroG prebuilt APK modules for Nux Emulator
+
+android_app_import {
+    name: "GmsCore",
+    apk: "apk/GmsCore.apk",
+    presigned: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    vendor: true,
+}
+
+android_app_import {
+    name: "FakeStore",
+    apk: "apk/FakeStore.apk",
+    presigned: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    vendor: true,
+}
+
+android_app_import {
+    name: "AuroraStore",
+    apk: "apk/AuroraStore.apk",
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    vendor: true,
+}
+
+android_app_import {
+    name: "FDroid",
+    apk: "apk/FDroid.apk",
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "nux-microg-privapp-permissions",
+    src: "nux-microg-privapp-permissions.xml",
+    sub_dir: "permissions",
+    vendor: true,
+    filename: "nux-microg-privapp-permissions.xml",
+}
