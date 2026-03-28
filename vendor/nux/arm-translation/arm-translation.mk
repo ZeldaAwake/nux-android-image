@@ -162,11 +162,6 @@ PRODUCT_PACKAGES += \
 
 # ── Non-ELF config files ──
 
-# Copy libndk_translation.so to /system/lib64 so the runtime can find it
-# (the linker default namespace only searches /system/${LIB})
-PRODUCT_COPY_FILES += \
-    $(NDK_TRANSLATION_PATH)/prebuilts/lib64/libndk_translation.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libndk_translation.so
-
 PRODUCT_COPY_FILES += \
     $(NDK_TRANSLATION_PATH)/prebuilts/etc/init/ndk_translation.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/ndk_translation.rc \
     $(NDK_TRANSLATION_PATH)/prebuilts/etc/ld.config.arm.txt:$(TARGET_COPY_OUT_VENDOR)/etc/ld.config.arm.txt \
